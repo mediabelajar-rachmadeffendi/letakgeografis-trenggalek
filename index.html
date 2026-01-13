@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Belajar Proyek IPAS Rachmad Effendi - Kabupaten Trenggalek</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SDK Imports for Platform Compatibility -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .playfair { font-family: 'Playfair Display', serif; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a4d2e 0%, #2d6a4f 50%, #40916c 100%);
+    }
+    
+    .card-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .nav-item {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: #f59e0b;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      width: 80%;
+    }
+    
+    .kecamatan-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .kecamatan-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .map-region {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .map-region:hover {
+      filter: brightness(1.2);
+      transform: scale(1.05);
+      transform-origin: center;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.6s ease forwards;
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+    }
+    
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #40916c #e5e7eb;
+    }
+    
+    .scroll-container::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .scroll-container::-webkit-scrollbar-track {
+      background: #e5e7eb;
+      border-radius: 3px;
+    }
+    
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #40916c;
+      border-radius: 3px;
+    }
+    
+    .toast {
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    }
+    
+    @keyframes toastIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes toastOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #1a4d2e 0%, #2d6a4f 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(45, 106, 79, 0.3);
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+      border: 2px solid #e5e7eb;
+    }
+    
+    .input-field:focus {
+      border-color: #40916c;
+      box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.1);
+    }
+    
+    .textarea-field {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    
+    .detail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .loading-spinner {
+      border: 3px solid #e5e7eb;
+      border-top: 3px solid #40916c;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full overflow-auto scroll-container">
+   <!-- Header Navigation -->
+   <header class="gradient-bg sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"><span class="text-2xl">🏔️</span>
+       </div>
+       <div>
+        <h1 id="app-title" class="playfair text-xl md:text-2xl font-bold text-white">Media Belajar IPAS</h1>
+        <p class="text-green-200 text-sm">Kabupaten Trenggalek</p>
+       </div>
+      </div>
+      <nav class="flex flex-wrap gap-2 md:gap-4">
+        <button onclick="showPage('beranda')" class="nav-item active text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="beranda"> 🏠 Beranda </button> 
+        <button onclick="showPage('peta')" class="nav-item text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="peta"> 🗺️ Peta </button> 
+        <button onclick="showPage('kecamatan')" class="nav-item text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="kecamatan"> 📍 Kecamatan </button> 
+        <button onclick="showPage('soal')" class="nav-item text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="soal"> 📝 Soal Pengayaan </button> 
+        <button onclick="showPage('hasil')" class="nav-item text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="hasil"> 📊 Hasil Isian </button> 
+        <button onclick="showPage('nilai')" class="nav-item text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10" data-page="nilai"> 🏆 Nilai Siswa </button>
+      </nav>
+     </div>
+    </div>
+   </header>
+   <!-- Main Content -->
+   <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Beranda Page -->
+    <div id="page-beranda" class="page-content fade-in">
+     <div class="text-center mb-12">
+      <h2 class="playfair text-3xl md:text-4xl font-bold text-gray-800 mb-4">Selamat Datang di Media Pembelajaran</h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">Pelajari letak geografis Kabupaten Trenggalek melalui eksplorasi interaktif 14 kecamatan dengan karakteristik uniknya</p>
+     </div>
+     <!-- Feature Cards -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="card-glass rounded-2xl p-6 shadow-xl slide-up" style="animation-delay: 0.1s">
+       <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-4"><span class="text-3xl">🏔️</span>
+       </div>
+       <h3 class="font-semibold text-lg text-gray-800 mb-2">Topografi</h3>
+       <p class="text-gray-600 text-sm">Dataran tinggi, rendah, dan pegunungan di setiap kecamatan</p>
+      </div>
+      <div class="card-glass rounded-2xl p-6 shadow-xl slide-up" style="animation-delay: 0.2s">
+       <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><span class="text-3xl">🌬️</span>
+       </div>
+       <h3 class="font-semibold text-lg text-gray-800 mb-2">Klimatologi</h3>
+       <p class="text-gray-600 text-sm">Pola angin muson dan iklim di berbagai wilayah</p>
+      </div>
+      <div class="card-glass rounded-2xl p-6 shadow-xl slide-up" style="animation-delay: 0.3s">
+       <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-4"><span class="text-3xl">🌊</span>
+       </div>
+       <h3 class="font-semibold text-lg text-gray-800 mb-2">Batas Alam</h3>
+       <p class="text-gray-600 text-sm">Sungai, pegunungan, laut, dan hutan sebagai batas alami</p>
+      </div>
+      <div class="card-glass rounded-2xl p-6 shadow-xl slide-up" style="animation-delay: 0.4s">
+       <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><span class="text-3xl">🗺️</span>
+       </div>
+       <h3 class="font-semibold text-lg text-gray-800 mb-2">Batas Administratif</h3>
+       <p class="text-gray-600 text-sm">Batas kabupaten dan kecamatan secara hukum</p>
+      </div>
+     </div>
+     <!-- Info Trenggalek -->
+     <div class="card-glass rounded-2xl p-8 shadow-xl mb-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+       <div class="lg:w-1/2">
+        <h3 class="playfair text-2xl font-bold text-gray-800 mb-4">Kabupaten Trenggalek</h3>
+        <p class="text-gray-600 mb-4 leading-relaxed">Kabupaten Trenggalek adalah kabupaten di Provinsi Jawa Timur yang terletak di pesisir selatan. Dengan luas wilayah sekitar 1.261,40 km², Trenggalek terbagi menjadi <strong>14 kecamatan</strong> dengan karakteristik geografis yang beragam.</p>
+        <div class="grid grid-cols-2 gap-4 mt-6">
+         <div class="bg-green-50 rounded-xl p-4">
+          <p class="text-green-800 font-semibold text-2xl">14</p>
+          <p class="text-green-600 text-sm">Kecamatan</p>
+         </div>
+         <div class="bg-blue-50 rounded-xl p-4">
+          <p class="text-blue-800 font-semibold text-2xl">1.261</p>
+          <p class="text-blue-600 text-sm">km² Luas</p>
+         </div>
+         <div class="bg-amber-50 rounded-xl p-4">
+          <p class="text-amber-800 font-semibold text-2xl">157</p>
+          <p class="text-amber-600 text-sm">Desa/Kelurahan</p>
+         </div>
+         <div class="bg-purple-50 rounded-xl p-4">
+          <p class="text-purple-800 font-semibold text-2xl">96 km</p>
+          <p class="text-purple-600 text-sm">Garis Pantai</p>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-1/2">
+        <div class="bg-gradient-to-br from-green-100 to-blue-100 rounded-xl p-6 h-full">
+         <h4 class="font-semibold text-gray-800 mb-3">📍 Batas Wilayah</h4>
+         <ul class="space-y-3 text-gray-700">
+          <li class="flex items-center gap-2"><span class="w-6 h-6 bg-red-400 rounded-full flex items-center justify-center text-white text-xs">U</span> <span>Kabupaten Ponorogo &amp; Tulungagung</span></li>
+          <li class="flex items-center gap-2"><span class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center text-white text-xs">T</span> <span>Kabupaten Tulungagung</span></li>
+          <li class="flex items-center gap-2"><span class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center text-white text-xs">S</span> <span>Samudera Hindia</span></li>
+          <li class="flex items-center gap-2"><span class="w-6 h-6 bg-amber-400 rounded-full flex items-center justify-center text-white text-xs">B</span> <span>Kabupaten Pacitan &amp; Ponorogo</span></li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Quick Start -->
+     <div class="text-center"><button onclick="showPage('peta')" class="btn-primary text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-xl pulse-glow"> 🚀 Mulai Eksplorasi Peta </button>
+     </div>
+    </div>
+    <!-- Peta Page -->
+    <div id="page-peta" class="page-content hidden">
+     <h2 class="playfair text-3xl font-bold text-gray-800 mb-6 text-center">Peta Kabupaten Trenggalek</h2>
+     <div class="card-glass rounded-2xl p-6 shadow-xl mb-8">
+      <div class="relative">
+       <!-- SVG Peta Trenggalek -->
+       <svg viewbox="0 0 800 600" class="w-full h-auto">
+        <!-- Background --> <rect width="800" height="600" fill="#e8f4f8" /> 
+        <!-- Samudera Hindia --> <path d="M0 450 Q400 420 800 480 L800 600 L0 600 Z" fill="#4299e1" opacity="0.3" /> 
+        <text x="400" y="550" text-anchor="middle" fill="#2b6cb0" font-size="16" font-weight="bold">
+         Samudera Hindia
+        </text> 
+        <!-- Kecamatan Regions --> 
+        <!-- Dongko --> <path class="map-region" onclick="showKecamatanDetail('dongko')" d="M60 200 L120 180 L160 220 L140 280 L80 260 Z" fill="#48bb78" stroke="#276749" stroke-width="2" /> <text x="100" y="235" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Dongko
+        </text> 
+        <!-- Pule --> <path class="map-region" onclick="showKecamatanDetail('pule')" d="M120 180 L200 160 L220 200 L180 250 L160 220 Z" fill="#68d391" stroke="#276749" stroke-width="2" /> <text x="170" y="205" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Pule
+        </text> 
+        <!-- Karangan --> <path class="map-region" onclick="showKecamatanDetail('karangan')" d="M200 160 L280 140 L300 190 L260 230 L220 200 Z" fill="#9ae6b4" stroke="#276749" stroke-width="2" /> <text x="250" y="185" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Karangan
+        </text> 
+        <!-- Suruh --> <path class="map-region" onclick="showKecamatanDetail('suruh')" d="M280 140 L360 130 L380 180 L340 220 L300 190 Z" fill="#68d391" stroke="#276749" stroke-width="2" /> <text x="330" y="175" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Suruh
+        </text> 
+        <!-- Gandusari --> <path class="map-region" onclick="showKecamatanDetail('gandusari')" d="M360 130 L450 120 L470 170 L420 210 L380 180 Z" fill="#48bb78" stroke="#276749" stroke-width="2" /> <text x="415" y="165" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Gandusari
+        </text> 
+        <!-- Kampak --> <path class="map-region" onclick="showKecamatanDetail('kampak')" d="M450 120 L530 140 L540 200 L480 230 L470 170 Z" fill="#9ae6b4" stroke="#276749" stroke-width="2" /> <text x="500" y="175" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Kampak
+        </text> 
+        <!-- Pogalan --> <path class="map-region" onclick="showKecamatanDetail('pogalan')" d="M530 140 L620 160 L610 220 L550 240 L540 200 Z" fill="#68d391" stroke="#276749" stroke-width="2" /> <text x="575" y="195" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Pogalan
+        </text> 
+        <!-- Trenggalek --> <path class="map-region" onclick="showKecamatanDetail('trenggalek')" d="M340 220 L420 210 L440 270 L380 300 L340 280 Z" fill="#f6e05e" stroke="#b7791f" stroke-width="2" /> <text x="390" y="255" text-anchor="middle" fill="#744210" font-size="10" font-weight="700">
+         Trenggalek
+        </text> <circle cx="390" cy="270" r="5" fill="#ed8936" /> 
+        <!-- Tugu --> <path class="map-region" onclick="showKecamatanDetail('tugu')" d="M420 210 L480 230 L490 290 L440 310 L440 270 Z" fill="#68d391" stroke="#276749" stroke-width="2" /> <text x="455" y="260" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Tugu
+        </text> 
+        <!-- Durenan --> <path class="map-region" onclick="showKecamatanDetail('durenan')" d="M480 230 L550 240 L560 300 L500 320 L490 290 Z" fill="#9ae6b4" stroke="#276749" stroke-width="2" /> <text x="520" y="275" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Durenan
+        </text> 
+        <!-- Bendungan --> <path class="map-region" onclick="showKecamatanDetail('bendungan')" d="M550 240 L620 260 L630 330 L570 350 L560 300 Z" fill="#68d391" stroke="#276749" stroke-width="2" /> <text x="590" y="295" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Bendungan
+        </text> 
+        <!-- Watulimo --> <path class="map-region" onclick="showKecamatanDetail('watulimo')" d="M620 260 L720 280 L730 370 L650 390 L630 330 Z" fill="#48bb78" stroke="#276749" stroke-width="2" /> <text x="675" y="330" text-anchor="middle" fill="#1a4d2e" font-size="10" font-weight="600">
+         Watulimo
+        </text> 
+        <!-- Munjungan --> <path class="map-region" onclick="showKecamatanDetail('munjungan')" d="M380 300 L440 310 L460 380 L400 420 L350 380 Z" fill="#81e6d9" stroke="#234e52" stroke-width="2" /> <text x="405" y="360" text-anchor="middle" fill="#234e52" font-size="10" font-weight="600">
+         Munjungan
+        </text> 
+        <!-- Panggul --> <path class="map-region" onclick="showKecamatanDetail('panggul')" d="M140 280 L220 300 L250 380 L180 420 L120 380 Z" fill="#81e6d9" stroke="#234e52" stroke-width="2" /> <text x="180" y="350" text-anchor="middle" fill="#234e52" font-size="10" font-weight="600">
+         Panggul
+        </text> 
+        <!-- Legend --> 
+        <g transform="translate(620, 420)">
+         <rect x="0" y="0" width="160" height="130" fill="white" rx="8" stroke="#ccc" />
+         <text x="80" y="20" text-anchor="middle" font-weight="bold" font-size="12">
+          Legenda
+         </text>
+         <rect x="10" y="35" width="20" height="12" fill="#48bb78" />
+         <text x="40" y="45" font-size="10">
+          Pegunungan
+         </text>
+         <rect x="10" y="55" width="20" height="12" fill="#9ae6b4" />
+         <text x="40" y="65" font-size="10">
+          Dataran Tinggi
+         </text>
+         <rect x="10" y="75" width="20" height="12" fill="#f6e05e" />
+         <text x="40" y="85" font-size="10">
+          Pusat Kota
+         </text>
+         <rect x="10" y="95" width="20" height="12" fill="#81e6d9" />
+         <text x="40" y="105" font-size="10">
+          Pesisir
+         </text>
+         <circle cx="20" cy="120" r="4" fill="#ed8936" />
+         <text x="40" y="124" font-size="10">
+          Ibukota Kabupaten
+         </text>
+        </g> 
+        <!-- Compass --> 
+        <g transform="translate(60, 80)">
+         <circle cx="0" cy="0" r="30" fill="white" stroke="#1a4d2e" stroke-width="2" />
+         <polygon points="0,-25 5,-5 -5,-5" fill="#c53030" />
+         <polygon points="0,25 5,5 -5,5" fill="#1a4d2e" />
+         <text x="0" y="-10" text-anchor="middle" font-size="8" font-weight="bold" fill="#c53030">
+          U
+         </text>
+         <text x="0" y="18" text-anchor="middle" font-size="8" font-weight="bold" fill="#1a4d2e">
+          S
+         </text>
+        </g>
+       </svg>
+      </div>
+      <p class="text-center text-gray-500 mt-4 text-sm">💡 Klik pada wilayah kecamatan untuk melihat detail informasi geografis</p>
+     </div>
+    </div>
+    <!-- Kecamatan List Page -->
+    <div id="page-kecamatan" class="page-content hidden">
+     <h2 class="playfair text-3xl font-bold text-gray-800 mb-6 text-center">14 Kecamatan Kabupaten Trenggalek</h2>
+     <!-- Filter -->
+     <div class="flex flex-wrap justify-center gap-3 mb-8"><button onclick="filterKecamatan('semua')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-green-600 text-white"> Semua </button> <button onclick="filterKecamatan('pegunungan')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-green-100"> 🏔️ Pegunungan </button> <button onclick="filterKecamatan('dataran')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-green-100"> 🌾 Dataran </button> <button onclick="filterKecamatan('pesisir')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 text-gray-700 hover:bg-green-100"> 🏖️ Pesisir </button>
+     </div>
+     <!-- Kecamatan Grid -->
+     <div id="kecamatan-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Cards will be generated by JavaScript -->
+     </div>
+    </div>
+    <!-- Soal Pengayaan Page -->
+    <div id="page-soal" class="page-content hidden">
+     <h2 class="playfair text-3xl font-bold text-gray-800 mb-6 text-center">📝 Soal Pengayaan HOTS</h2>
+     <div class="card-glass rounded-2xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto">
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-center mb-8">
+       <div class="flex items-center">
+        <div id="step-1-indicator" class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">
+         1
+        </div>
+        <div class="w-16 md:w-24 h-1 bg-gray-200" id="step-line-1"></div>
+        <div id="step-2-indicator" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold">
+         2
+        </div>
+        <div class="w-16 md:w-24 h-1 bg-gray-200" id="step-line-2"></div>
+        <div id="step-3-indicator" class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold">
+         3
+        </div>
+       </div>
+      </div>
+      <!-- Step 1: Data Diri -->
+      <div id="soal-step-1" class="soal-step">
+       <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">👤</span> Data Diri Siswa</h3>
+       <div class="space-y-4">
+        <div><label class="block text-gray-700 font-medium mb-2">Nama Lengkap *</label> <input type="text" id="input-nama" class="input-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Masukkan nama lengkap">
+        </div>
+        <div><label class="block text-gray-700 font-medium mb-2">No. Absen *</label> <input type="text" id="input-absen" class="input-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Masukkan nomor absen">
+        </div>
+        <div><label class="block text-gray-700 font-medium mb-2">Kelas *</label> <select id="input-kelas" class="input-field w-full px-4 py-3 rounded-xl outline-none bg-white"> <option value="">-- Pilih Kelas --</option> <option value="X TKP A">X TKP A</option> <option value="X TPTUP A">X TPTUP A</option> <option value="X TPTUP C">X TPTUP C</option> <option value="X RPL A">X RPL A</option> <option value="X RPL B">X RPL B</option> </select>
+        </div>
+       </div>
+       <div class="mt-8 flex justify-end"><button onclick="nextStep(2)" class="btn-primary text-white px-6 py-3 rounded-xl font-medium"> Lanjutkan → </button>
+       </div>
+      </div>
+      <!-- Step 2: Soal Bagian 1 -->
+      <div id="soal-step-2" class="soal-step hidden">
+       <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">📍</span> Bagian 1: Identifikasi Wilayah</h3>
+       <div class="space-y-6">
+        <div class="bg-blue-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">1. Dimana letak kecamatan kamu bertempat tinggal?</p><textarea id="jawaban-1" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan nama kecamatan tempat tinggalmu..."></textarea>
+        </div>
+        <div class="bg-green-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">2. Berikan batas-batas desa atau daerah yang bersebelahan dengan kecamatan tempat tinggalmu:</p>
+         <div class="grid md:grid-cols-2 gap-3 mb-3">
+          <div><label class="text-sm text-gray-600">Sebelah Utara:</label> <input type="text" id="batas-utara" class="input-field w-full px-3 py-2 rounded-lg outline-none text-sm" placeholder="Batas utara...">
+          </div>
+          <div><label class="text-sm text-gray-600">Sebelah Timur:</label> <input type="text" id="batas-timur" class="input-field w-full px-3 py-2 rounded-lg outline-none text-sm" placeholder="Batas timur...">
+          </div>
+          <div><label class="text-sm text-gray-600">Sebelah Selatan:</label> <input type="text" id="batas-selatan" class="input-field w-full px-3 py-2 rounded-lg outline-none text-sm" placeholder="Batas selatan...">
+          </div>
+          <div><label class="text-sm text-gray-600">Sebelah Barat:</label> <input type="text" id="batas-barat" class="input-field w-full px-3 py-2 rounded-lg outline-none text-sm" placeholder="Batas barat...">
+          </div>
+         </div>
+        </div>
+        <div class="bg-amber-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-3">3. Ceritakan kondisi mata pencaharian penduduk desa tempat tinggalmu!</p><textarea id="jawaban-3" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Jelaskan mata pencaharian utama penduduk..."></textarea>
+        </div>
+       </div>
+       <div class="mt-8 flex justify-between"><button onclick="prevStep(1)" class="px-6 py-3 rounded-xl font-medium border-2 border-gray-300 text-gray-600 hover:bg-gray-50"> ← Kembali </button> <button onclick="nextStep(3)" class="btn-primary text-white px-6 py-3 rounded-xl font-medium"> Lanjutkan → </button>
+       </div>
+      </div>
+      <!-- Step 3: Soal Bagian 2 -->
+      <div id="soal-step-3" class="soal-step hidden">
+       <h3 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2"><span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">🔬</span> Bagian 2: Analisis HOTS</h3>
+       <div class="space-y-6">
+        <div class="bg-purple-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">4. Analisis Atap &amp; Suhu 🏠</p>
+         <p class="text-gray-600 text-sm mb-3">Perhatikan rumah-rumah tua (bukan bangunan modern baru) di sekitarmu. Apakah kebanyakan memiliki ventilasi udara yang besar atau justru tertutup rapat? Hubungkan pengamatanmu dengan suhu rata-rata di kecamatanmu saat malam hari dibandingkan dengan suhu di pusat kota Trenggalek. Mengapa arsitektur lokalnya demikian?</p><textarea id="jawaban-4" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+        <div class="bg-orange-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">5. Ilmu Tanah &amp; Pertanian 🌱</p>
+         <p class="text-gray-600 text-sm mb-3">Ambil segenggam tanah dari kebun terdekat. Apakah warnanya cenderung merah lempung atau hitam gembur? Berdasarkan warna dan tekstur tanah tersebut, jelaskan mengapa tanaman Cengkeh atau Pinus tumbuh subur di sini, tapi tanaman Padi kurang maksimal jika tidak menggunakan sistem terasering (sengkedan)?</p><textarea id="jawaban-5" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+        <div class="bg-red-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">6. Energi &amp; Gerak (Jalan Raya) 🚛</p>
+         <p class="text-gray-600 text-sm mb-3">Ingatlah perjalananmu dari rumah menuju sekolah. Identifikasi satu tanjakan yang paling curam. Jika ada truk bermuatan berat lewat di sana, mengapa mereka harus menggunakan gigi rendah (suara mesin meraung)? Jelaskan hubungannya dengan gaya gravitasi dan kemiringan lereng di daerahmu.</p><textarea id="jawaban-6" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+        <div class="bg-cyan-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">7. Sifat Zat (Korosi) 🔩</p>
+         <p class="text-gray-600 text-sm mb-3">Coba perhatikan pagar besi atau atap seng di rumah-rumah yang berjarak kurang dari 1 km dari pantai dibandingkan dengan yang jauh dari pantai. Mengapa pagar di dekat pantai lebih cepat berkarat? Apa yang terkandung dalam uap air yang dibawa angin laut?</p><textarea id="jawaban-7" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+        <div class="bg-indigo-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">8. Perubahan Sosial (Dampak JLS) 🛤️</p>
+         <p class="text-gray-600 text-sm mb-3">Sejak Jalur Lintas Selatan (JLS) dibuka melintasi kecamatanmu, amati perubahan jenis mata pencaharian tetanggamu. Apakah ada yang beralih dari nelayan/petani menjadi pedagang jasa wisata? Menurutmu, apakah perubahan bentang alam (pembangunan jalan) selalu membawa dampak positif bagi kondisi sosial warga asli? Berikan satu contoh nyata yang kamu lihat.</p><textarea id="jawaban-8" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+        <div class="bg-teal-50 rounded-xl p-4">
+         <p class="font-medium text-gray-800 mb-2">9. Ekosistem 🌿</p>
+         <p class="text-gray-600 text-sm mb-3">Pergilah ke muara sungai (tempat pertemuan air sungai dan air laut). Perhatikan warna airnya dan jenis tanaman yang tumbuh (misal: bakau/nipah). Mengapa tanaman kelapa bisa tumbuh subur di pasir pantai yang asin, sementara tanaman mangga mungkin mati? Apa adaptasi khusus tumbuhan pantai?</p><textarea id="jawaban-9" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Tuliskan analisismu..."></textarea>
+        </div>
+       </div>
+       <div class="mt-8 flex justify-between"><button onclick="prevStep(2)" class="px-6 py-3 rounded-xl font-medium border-2 border-gray-300 text-gray-600 hover:bg-gray-50"> ← Kembali </button> <button onclick="submitSoal()" id="btn-submit-soal" class="btn-secondary text-white px-8 py-3 rounded-xl font-medium flex items-center gap-2"> <span>Kirim Jawaban</span> <span id="submit-spinner" class="loading-spinner hidden"></span> </button>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Hasil Isian Siswa Page (Guru Only) -->
+    <div id="page-hasil" class="page-content hidden">
+     <h2 class="playfair text-3xl font-bold text-gray-800 mb-6 text-center">📊 Hasil Isian Siswa</h2>
+     <!-- Login Form -->
+     <div id="hasil-login" class="card-glass rounded-2xl p-8 shadow-xl max-w-md mx-auto">
+      <div class="text-center mb-6">
+       <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🔐</span>
+       </div>
+       <h3 class="text-xl font-semibold text-gray-800">Akses Guru</h3>
+       <p class="text-gray-500 text-sm mt-2">Masukkan password untuk melihat hasil isian siswa</p>
+      </div>
+      <div class="space-y-4">
+       <div><label class="block text-gray-700 font-medium mb-2">Password</label> <input type="password" id="password-guru" class="input-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Masukkan password">
+       </div>
+       <p id="password-error" class="text-red-500 text-sm hidden">Password salah! Silakan coba lagi.</p><button onclick="loginGuru()" class="btn-secondary text-white w-full py-3 rounded-xl font-medium"> Masuk </button>
+      </div>
+     </div>
+     <!-- Hasil Content -->
+     <div id="hasil-content" class="hidden">
+      <!-- Filter -->
+      <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+       <div class="flex gap-3"><select id="filter-kelas-hasil" class="input-field px-4 py-2 rounded-lg outline-none bg-white text-sm" onchange="filterHasil()"> <option value="">Semua Kelas</option> <option value="X TKP A">X TKP A</option> <option value="X TPTUP A">X TPTUP A</option> <option value="X TPTUP C">X TPTUP C</option> <option value="X RPL A">X RPL A</option> <option value="X RPL B">X RPL B</option> </select> <select id="filter-status-hasil" class="input-field px-4 py-2 rounded-lg outline-none bg-white text-sm" onchange="filterHasil()"> <option value="">Semua Status</option> <option value="belum">Belum Dinilai</option> <option value="sudah">Sudah Dinilai</option> </select>
+       </div><button onclick="logoutGuru()" class="text-red-500 hover:text-red-700 font-medium text-sm"> 🚪 Keluar </button>
+      </div>
+      <!-- Results Table -->
+      <div class="card-glass rounded-2xl shadow-xl overflow-hidden">
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead class="bg-gray-50">
+          <tr>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">No</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Nama</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Kelas</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Absen</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Tanggal</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+           <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="hasil-tbody" class="divide-y divide-gray-100"><!-- Data will be populated -->
+         </tbody>
+        </table>
+       </div>
+       <div id="hasil-empty" class="hidden p-8 text-center text-gray-500"><span class="text-4xl mb-4 block">📭</span>
+        <p>Belum ada data isian siswa</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Nilai Siswa Page -->
+    <div id="page-nilai" class="page-content hidden">
+     <h2 class="playfair text-3xl font-bold text-gray-800 mb-6 text-center">🏆 Nilai Siswa</h2>
+     <!-- Filter -->
+     <div class="flex flex-wrap gap-3 mb-6"><select id="filter-kelas-nilai" class="input-field px-4 py-2 rounded-lg outline-none bg-white text-sm" onchange="filterNilai()"> <option value="">Semua Kelas</option> <option value="X TKP A">X TKP A</option> <option value="X TPTUP A">X TPTUP A</option> <option value="X TPTUP C">X TPTUP C</option> <option value="X RPL A">X RPL A</option> <option value="X RPL B">X RPL B</option> </select>
+     </div>
+     <!-- Nilai Table -->
+     <div class="card-glass rounded-2xl shadow-xl overflow-hidden">
+      <div class="overflow-x-auto">
+       <table class="w-full">
+        <thead class="bg-gradient-to-r from-green-600 to-green-700">
+         <tr>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">No</th>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">Nama</th>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">Kelas</th>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">Absen</th>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">Nilai</th>
+          <th class="px-4 py-3 text-left text-sm font-semibold text-white">Catatan Guru</th>
+         </tr>
+        </thead>
+        <tbody id="nilai-tbody" class="divide-y divide-gray-100"><!-- Data will be populated -->
+        </tbody>
+       </table>
+      </div>
+      <div id="nilai-empty" class="hidden p-8 text-center text-gray-500"><span class="text-4xl mb-4 block">📊</span>
+       <p>Belum ada siswa yang dinilai</p>
+      </div>
+     </div>
+    </div>
+   </main>
+   <!-- Detail Modal -->
+   <div id="detail-modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closeModal()"></div>
+    <div class="absolute inset-4 md:inset-10 lg:inset-20 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+     <div class="gradient-bg px-6 py-4 flex justify-between items-center">
+      <h3 id="modal-title" class="text-xl font-bold text-white">Detail Kecamatan</h3><button onclick="closeModal()" class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30"> ✕ </button>
+     </div>
+     <div id="modal-content" class="flex-1 overflow-auto p-6 scroll-container"><!-- Content will be populated -->
+     </div>
+    </div>
+   </div>
+   <!-- Penilaian Modal -->
+   <div id="penilaian-modal" class="fixed inset-0 z-50 hidden">
+    <div class="modal-overlay absolute inset-0" onclick="closePenilaianModal()"></div>
+    <div class="absolute inset-4 md:inset-10 lg:inset-16 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+     <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 flex justify-between items-center">
+      <h3 id="penilaian-title" class="text-xl font-bold text-white">Penilaian Siswa</h3><button onclick="closePenilaianModal()" class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30"> ✕ </button>
+     </div>
+     <div id="penilaian-content" class="flex-1 overflow-auto p-6 scroll-container"><!-- Content will be populated -->
+     </div>
+    </div>
+   </div>
+   <!-- Toast Container -->
+   <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+    // Default Config
+    const defaultConfig = {
+      app_title: 'Media Belajar IPAS'
+    };
+    
+    // Google Script URL (Backend)
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5OyomaVWDgOvQrWiU_gEhojJFfg1wh1PYRp0rt_6TtnRxvJPBUM33hleLKVaSf849/exec';
+
+    // Data Kecamatan
+    const dataKecamatan = {
+      dongko: {
+        nama: 'Dongko',
+        icon: '🏔️',
+        kategori: 'pegunungan',
+        topografi: 'Wilayah pegunungan dengan ketinggian 400-700 mdpl. Dominasi lereng curam dan lembah sempit.',
+        klimatologi: 'Suhu sejuk 18-24°C. Curah hujan tinggi 2500-3000 mm/tahun. Angin muson barat membawa hujan lebat Oktober-April.',
+        batasAlam: {
+          utara: 'Pegunungan Karst',
+          timur: 'Sungai Pakel',
+          selatan: 'Hutan Lindung',
+          barat: 'Perbukitan Pacitan'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Pule',
+          timur: 'Kecamatan Panggul',
+          selatan: 'Samudera Hindia',
+          barat: 'Kabupaten Pacitan'
+        },
+        mataPencaharian: 'Pertanian (cengkeh, kopi, kayu), kehutanan, dan perkebunan.'
+      },
+      pule: {
+        nama: 'Pule',
+        icon: '🌲',
+        kategori: 'pegunungan',
+        topografi: 'Dataran tinggi berbukit dengan ketinggian 300-600 mdpl. Tanah subur vulkanik.',
+        klimatologi: 'Suhu 20-26°C dengan kelembaban tinggi. Dipengaruhi angin muson, musim hujan intensif.',
+        batasAlam: {
+          utara: 'Pegunungan',
+          timur: 'Sungai Ngasinan',
+          selatan: 'Bukit Karangan',
+          barat: 'Hutan Dongko'
+        },
+        batasAdministratif: {
+          utara: 'Kabupaten Ponorogo',
+          timur: 'Kecamatan Karangan',
+          selatan: 'Kecamatan Dongko',
+          barat: 'Kabupaten Pacitan'
+        },
+        mataPencaharian: 'Pertanian palawija, perkebunan kopi dan cengkeh, peternakan.'
+      },
+      karangan: {
+        nama: 'Karangan',
+        icon: '🌾',
+        kategori: 'dataran',
+        topografi: 'Dataran tinggi hingga sedang, 200-500 mdpl. Kombinasi lembah dan perbukitan.',
+        klimatologi: 'Suhu 22-28°C. Curah hujan sedang. Angin muson membawa musim kemarau dan hujan yang jelas.',
+        batasAlam: {
+          utara: 'Perbukitan',
+          timur: 'Sungai Ngasinan',
+          selatan: 'Dataran Suruh',
+          barat: 'Bukit Pule'
+        },
+        batasAdministratif: {
+          utara: 'Kabupaten Ponorogo',
+          timur: 'Kecamatan Suruh',
+          selatan: 'Kecamatan Gandusari',
+          barat: 'Kecamatan Pule'
+        },
+        mataPencaharian: 'Pertanian padi, jagung, sayuran, dan peternakan sapi.'
+      },
+      suruh: {
+        nama: 'Suruh',
+        icon: '🌾',
+        kategori: 'dataran',
+        topografi: 'Dataran sedang, 150-400 mdpl. Lahan pertanian luas dengan irigasi baik.',
+        klimatologi: 'Suhu 24-30°C. Curah hujan sedang. Pengaruh angin muson timur di musim kemarau.',
+        batasAlam: {
+          utara: 'Sungai Ngasinan',
+          timur: 'Perbukitan Gandusari',
+          selatan: 'Dataran Trenggalek',
+          barat: 'Bukit Karangan'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Karangan',
+          timur: 'Kecamatan Gandusari',
+          selatan: 'Kecamatan Trenggalek',
+          barat: 'Kecamatan Pule'
+        },
+        mataPencaharian: 'Pertanian padi sawah, palawija, dan perdagangan hasil bumi.'
+      },
+      gandusari: {
+        nama: 'Gandusari',
+        icon: '🏔️',
+        kategori: 'pegunungan',
+        topografi: 'Pegunungan dan perbukitan, 300-800 mdpl. Tanah subur untuk perkebunan.',
+        klimatologi: 'Suhu sejuk 18-25°C. Curah hujan tinggi. Kabut sering muncul di pagi hari.',
+        batasAlam: {
+          utara: 'Pegunungan',
+          timur: 'Sungai Pakel',
+          selatan: 'Bukit Tugu',
+          barat: 'Dataran Suruh'
+        },
+        batasAdministratif: {
+          utara: 'Kabupaten Tulungagung',
+          timur: 'Kecamatan Kampak',
+          selatan: 'Kecamatan Tugu',
+          barat: 'Kecamatan Suruh'
+        },
+        mataPencaharian: 'Perkebunan cengkeh, kopi, kakao, dan pertanian hortikultura.'
+      },
+      kampak: {
+        nama: 'Kampak',
+        icon: '🌾',
+        kategori: 'dataran',
+        topografi: 'Dataran tinggi sedang, 200-500 mdpl. Kombinasi sawah dan tegalan.',
+        klimatologi: 'Suhu 23-29°C. Curah hujan sedang hingga tinggi. Transisi iklim pegunungan dan dataran.',
+        batasAlam: {
+          utara: 'Pegunungan',
+          timur: 'Sungai',
+          selatan: 'Bukit Durenan',
+          barat: 'Perbukitan Gandusari'
+        },
+        batasAdministratif: {
+          utara: 'Kabupaten Tulungagung',
+          timur: 'Kecamatan Pogalan',
+          selatan: 'Kecamatan Durenan',
+          barat: 'Kecamatan Gandusari'
+        },
+        mataPencaharian: 'Pertanian padi, jagung, dan perdagangan hasil pertanian.'
+      },
+      pogalan: {
+        nama: 'Pogalan',
+        icon: '🌾',
+        kategori: 'dataran',
+        topografi: 'Dataran sedang, 100-300 mdpl. Lahan pertanian produktif.',
+        klimatologi: 'Suhu 25-31°C. Curah hujan sedang. Pengaruh angin muson dari timur.',
+        batasAlam: {
+          utara: 'Perbukitan',
+          timur: 'Kabupaten Tulungagung',
+          selatan: 'Sungai',
+          barat: 'Dataran Kampak'
+        },
+        batasAdministratif: {
+          utara: 'Kabupaten Tulungagung',
+          timur: 'Kabupaten Tulungagung',
+          selatan: 'Kecamatan Bendungan',
+          barat: 'Kecamatan Kampak'
+        },
+        mataPencaharian: 'Pertanian padi, industri kecil, dan perdagangan.'
+      },
+      trenggalek: {
+        nama: 'Trenggalek',
+        icon: '🏛️',
+        kategori: 'dataran',
+        topografi: 'Dataran rendah hingga sedang, 80-200 mdpl. Pusat pemerintahan dan ekonomi.',
+        klimatologi: 'Suhu 26-32°C. Curah hujan sedang. Iklim tropis dengan dua musim jelas.',
+        batasAlam: {
+          utara: 'Dataran Suruh',
+          timur: 'Sungai',
+          selatan: 'Perbukitan Munjungan',
+          barat: 'Bukit Panggul'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Suruh',
+          timur: 'Kecamatan Tugu',
+          selatan: 'Kecamatan Munjungan',
+          barat: 'Kecamatan Panggul'
+        },
+        mataPencaharian: 'Perdagangan, jasa pemerintahan, pertanian, dan industri kecil.'
+      },
+      tugu: {
+        nama: 'Tugu',
+        icon: '🌲',
+        kategori: 'pegunungan',
+        topografi: 'Perbukitan dan pegunungan, 200-600 mdpl. Hutan lindung dan perkebunan.',
+        klimatologi: 'Suhu 21-27°C. Curah hujan tinggi. Udara sejuk dan lembab.',
+        batasAlam: {
+          utara: 'Perbukitan Gandusari',
+          timur: 'Sungai',
+          selatan: 'Bukit Munjungan',
+          barat: 'Dataran Trenggalek'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Gandusari',
+          timur: 'Kecamatan Durenan',
+          selatan: 'Kecamatan Munjungan',
+          barat: 'Kecamatan Trenggalek'
+        },
+        mataPencaharian: 'Perkebunan, kehutanan, dan pertanian lahan kering.'
+      },
+      durenan: {
+        nama: 'Durenan',
+        icon: '🌾',
+        kategori: 'dataran',
+        topografi: 'Dataran sedang, 150-400 mdpl. Kombinasi sawah irigasi dan tegalan.',
+        klimatologi: 'Suhu 24-30°C. Curah hujan sedang. Transisi iklim dataran dan perbukitan.',
+        batasAlam: {
+          utara: 'Perbukitan Kampak',
+          timur: 'Sungai',
+          selatan: 'Bukit',
+          barat: 'Dataran Tugu'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Kampak',
+          timur: 'Kecamatan Bendungan',
+          selatan: 'Kecamatan Munjungan',
+          barat: 'Kecamatan Tugu'
+        },
+        mataPencaharian: 'Pertanian padi, jagung, dan peternakan.'
+      },
+      bendungan: {
+        nama: 'Bendungan',
+        icon: '🌊',
+        kategori: 'dataran',
+        topografi: 'Dataran sedang hingga rendah, 100-300 mdpl. Terdapat waduk dan irigasi.',
+        klimatologi: 'Suhu 25-31°C. Curah hujan sedang. Kelembaban dipengaruhi waduk.',
+        batasAlam: {
+          utara: 'Perbukitan Pogalan',
+          timur: 'Sungai dan Waduk',
+          selatan: 'Bukit Watulimo',
+          barat: 'Dataran Durenan'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Pogalan',
+          timur: 'Kabupaten Tulungagung',
+          selatan: 'Kecamatan Watulimo',
+          barat: 'Kecamatan Durenan'
+        },
+        mataPencaharian: 'Pertanian irigasi, perikanan air tawar, dan perdagangan.'
+      },
+      watulimo: {
+        nama: 'Watulimo',
+        icon: '🏖️',
+        kategori: 'pesisir',
+        topografi: 'Pesisir dan perbukitan, 0-400 mdpl. Pantai indah dan kawasan wisata.',
+        klimatologi: 'Suhu 26-33°C. Angin laut kuat. Dipengaruhi angin muson dan arus Samudera Hindia.',
+        batasAlam: {
+          utara: 'Perbukitan Bendungan',
+          timur: 'Kabupaten Tulungagung',
+          selatan: 'Samudera Hindia',
+          barat: 'Bukit Munjungan'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Bendungan',
+          timur: 'Kabupaten Tulungagung',
+          selatan: 'Samudera Hindia',
+          barat: 'Kecamatan Munjungan'
+        },
+        mataPencaharian: 'Perikanan laut, pariwisata pantai, pertanian kelapa, dan perdagangan.'
+      },
+      munjungan: {
+        nama: 'Munjungan',
+        icon: '🏖️',
+        kategori: 'pesisir',
+        topografi: 'Pesisir dan perbukitan karst, 0-300 mdpl. Gua-gua karst dan pantai.',
+        klimatologi: 'Suhu 26-33°C. Angin laut kencang. Gelombang tinggi di musim barat.',
+        batasAlam: {
+          utara: 'Perbukitan Tugu',
+          timur: 'Bukit Watulimo',
+          selatan: 'Samudera Hindia',
+          barat: 'Teluk Panggul'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Tugu & Durenan',
+          timur: 'Kecamatan Watulimo',
+          selatan: 'Samudera Hindia',
+          barat: 'Kecamatan Panggul'
+        },
+        mataPencaharian: 'Perikanan, wisata pantai dan gua, pertanian lahan kering.'
+      },
+      panggul: {
+        nama: 'Panggul',
+        icon: '🏖️',
+        kategori: 'pesisir',
+        topografi: 'Pesisir dan pegunungan, 0-500 mdpl. Teluk alami dan hutan bakau.',
+        klimatologi: 'Suhu 25-32°C. Angin laut dominan. Curah hujan tinggi di musim barat.',
+        batasAlam: {
+          utara: 'Pegunungan Dongko',
+          timur: 'Bukit Trenggalek',
+          selatan: 'Samudera Hindia',
+          barat: 'Kabupaten Pacitan'
+        },
+        batasAdministratif: {
+          utara: 'Kecamatan Dongko',
+          timur: 'Kecamatan Trenggalek & Munjungan',
+          selatan: 'Samudera Hindia',
+          barat: 'Kabupaten Pacitan'
+        },
+        mataPencaharian: 'Perikanan laut, pertanian, perdagangan hasil laut, dan wisata.'
+      }
+    };
+
+    // Global Variables
+    let allData = [];
+    let currentStep = 1;
+    let isGuruLoggedIn = false;
+    let selectedSiswaForPenilaian = null;
+
+    // Element SDK Init
+    const elementSdkHandler = {
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.app_title || defaultConfig.app_title;
+        document.getElementById('app-title').textContent = title;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['app_title', config.app_title || defaultConfig.app_title]
+      ])
+    };
+
+    // Initialize SDKs
+    async function initApp() {
+      if (window.elementSdk) {
+        await window.elementSdk.init(elementSdkHandler);
+      }
+      
+      // Load Data from Google Sheets
+      await loadDataFromSheet();
+      
+      renderKecamatanGrid();
+    }
+    
+    // Fetch Data from Google Sheets
+    async function loadDataFromSheet() {
+      try {
+        const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=read`);
+        const data = await response.json();
+        
+        if (Array.isArray(data)) {
+            allData = data;
+            renderHasilTable();
+            renderNilaiTable();
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        showToast('Gagal memuat data dari server', 'error');
+      }
+    }
+
+    initApp();
+
+    // Page Navigation
+    function showPage(page) {
+      document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+      document.querySelector(`[data-page="${page}"]`).classList.add('active');
+      
+      // Reset soal form when navigating to soal page
+      if (page === 'soal') {
+        resetSoalForm();
+      }
+    }
+
+    // Kecamatan Grid
+    function renderKecamatanGrid(filter = 'semua') {
+      const grid = document.getElementById('kecamatan-grid');
+      grid.innerHTML = '';
+      
+      Object.entries(dataKecamatan).forEach(([key, kec], index) => {
+        if (filter !== 'semua' && kec.kategori !== filter) return;
+        
+        const card = document.createElement('div');
+        card.className = 'kecamatan-card card-glass rounded-2xl p-5 shadow-lg cursor-pointer';
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.onclick = () => showKecamatanDetail(key);
+        
+        const kategoriColors = {
+          pegunungan: 'bg-green-100 text-green-700',
+          dataran: 'bg-amber-100 text-amber-700',
+          pesisir: 'bg-cyan-100 text-cyan-700'
+        };
+        
+        card.innerHTML = `
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-3xl">${kec.icon}</span>
+            <div>
+              <h3 class="font-bold text-gray-800">${kec.nama}</h3>
+              <span class="text-xs px-2 py-1 rounded-full ${kategoriColors[kec.kategori]}">${kec.kategori}</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 line-clamp-2">${kec.topografi.substring(0, 80)}...</p>
+          <button class="mt-4 text-green-600 font-medium text-sm hover:text-green-700">
+            Lihat Detail →
+          </button>
+        `;
+        
+        grid.appendChild(card);
+      });
+    }
+
+    function filterKecamatan(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-green-600', 'text-white');
+        btn.classList.add('bg-gray-200', 'text-gray-700');
+      });
+      event.target.classList.remove('bg-gray-200', 'text-gray-700');
+      event.target.classList.add('bg-green-600', 'text-white');
+      
+      renderKecamatanGrid(filter);
+    }
+
+    // Kecamatan Detail Modal
+    function showKecamatanDetail(key) {
+      const kec = dataKecamatan[key];
+      if (!kec) return;
+      
+      document.getElementById('modal-title').textContent = `${kec.icon} Kecamatan ${kec.nama}`;
+      
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div class="space-y-6">
+          <!-- Topografi -->
+          <div class="bg-green-50 rounded-xl p-5">
+            <h4 class="font-semibold text-green-800 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center">🏔️</span>
+              Topografi
+            </h4>
+            <p class="text-gray-700">${kec.topografi}</p>
+          </div>
+          
+          <!-- Klimatologi -->
+          <div class="bg-blue-50 rounded-xl p-5">
+            <h4 class="font-semibold text-blue-800 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center">🌬️</span>
+              Klimatologi
+            </h4>
+            <p class="text-gray-700">${kec.klimatologi}</p>
+          </div>
+          
+          <!-- Batas Alam -->
+          <div class="bg-amber-50 rounded-xl p-5">
+            <h4 class="font-semibold text-amber-800 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 bg-amber-200 rounded-full flex items-center justify-center">🌊</span>
+              Batas Alam
+            </h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="detail-badge bg-red-100 text-red-700">
+                <span>U:</span> ${kec.batasAlam.utara}
+              </div>
+              <div class="detail-badge bg-blue-100 text-blue-700">
+                <span>T:</span> ${kec.batasAlam.timur}
+              </div>
+              <div class="detail-badge bg-green-100 text-green-700">
+                <span>S:</span> ${kec.batasAlam.selatan}
+              </div>
+              <div class="detail-badge bg-amber-100 text-amber-700">
+                <span>B:</span> ${kec.batasAlam.barat}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Batas Administratif -->
+          <div class="bg-purple-50 rounded-xl p-5">
+            <h4 class="font-semibold text-purple-800 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center">🗺️</span>
+              Batas Administratif
+            </h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="detail-badge bg-red-100 text-red-700">
+                <span>U:</span> ${kec.batasAdministratif.utara}
+              </div>
+              <div class="detail-badge bg-blue-100 text-blue-700">
+                <span>T:</span> ${kec.batasAdministratif.timur}
+              </div>
+              <div class="detail-badge bg-green-100 text-green-700">
+                <span>S:</span> ${kec.batasAdministratif.selatan}
+              </div>
+              <div class="detail-badge bg-amber-100 text-amber-700">
+                <span>B:</span> ${kec.batasAdministratif.barat}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Mata Pencaharian -->
+          <div class="bg-gray-50 rounded-xl p-5">
+            <h4 class="font-semibold text-gray-800 flex items-center gap-2 mb-3">
+              <span class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">👨‍🌾</span>
+              Mata Pencaharian
+            </h4>
+            <p class="text-gray-700">${kec.mataPencaharian}</p>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // Soal Form Functions
+    function nextStep(step) {
+      if (step === 2) {
+        const nama = document.getElementById('input-nama').value.trim();
+        const absen = document.getElementById('input-absen').value.trim();
+        const kelas = document.getElementById('input-kelas').value;
+        
+        if (!nama || !absen || !kelas) {
+          showToast('Mohon lengkapi semua data diri!', 'error');
+          return;
+        }
+      }
+      
+      if (step === 3) {
+        const j1 = document.getElementById('jawaban-1').value.trim();
+        const bu = document.getElementById('batas-utara').value.trim();
+        const bt = document.getElementById('batas-timur').value.trim();
+        const bs = document.getElementById('batas-selatan').value.trim();
+        const bb = document.getElementById('batas-barat').value.trim();
+        const j3 = document.getElementById('jawaban-3').value.trim();
+        
+        if (!j1 || !bu || !bt || !bs || !bb || !j3) {
+          showToast('Mohon jawab semua pertanyaan!', 'error');
+          return;
+        }
+      }
+      
+      currentStep = step;
+      updateStepIndicators();
+      
+      document.querySelectorAll('.soal-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`soal-step-${step}`).classList.remove('hidden');
+    }
+
+    function prevStep(step) {
+      currentStep = step;
+      updateStepIndicators();
+      
+      document.querySelectorAll('.soal-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`soal-step-${step}`).classList.remove('hidden');
+    }
+
+    function updateStepIndicators() {
+      for (let i = 1; i <= 3; i++) {
+        const indicator = document.getElementById(`step-${i}-indicator`);
+        if (i <= currentStep) {
+          indicator.classList.remove('bg-gray-200', 'text-gray-500');
+          indicator.classList.add('bg-green-600', 'text-white');
+        } else {
+          indicator.classList.add('bg-gray-200', 'text-gray-500');
+          indicator.classList.remove('bg-green-600', 'text-white');
+        }
+      }
+      
+      const line1 = document.getElementById('step-line-1');
+      const line2 = document.getElementById('step-line-2');
+      
+      line1.style.background = currentStep >= 2 ? '#16a34a' : '#e5e7eb';
+      line2.style.background = currentStep >= 3 ? '#16a34a' : '#e5e7eb';
+    }
+
+    function resetSoalForm() {
+      currentStep = 1;
+      updateStepIndicators();
+      
+      document.querySelectorAll('.soal-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById('soal-step-1').classList.remove('hidden');
+      
+      document.getElementById('input-nama').value = '';
+      document.getElementById('input-absen').value = '';
+      document.getElementById('input-kelas').value = '';
+      document.getElementById('jawaban-1').value = '';
+      document.getElementById('batas-utara').value = '';
+      document.getElementById('batas-timur').value = '';
+      document.getElementById('batas-selatan').value = '';
+      document.getElementById('batas-barat').value = '';
+      document.getElementById('jawaban-3').value = '';
+      document.getElementById('jawaban-4').value = '';
+      document.getElementById('jawaban-5').value = '';
+      document.getElementById('jawaban-6').value = '';
+      document.getElementById('jawaban-7').value = '';
+      document.getElementById('jawaban-8').value = '';
+      document.getElementById('jawaban-9').value = '';
+    }
+
+    async function submitSoal() {
+      // Validate all answers in step 3
+      const j4 = document.getElementById('jawaban-4').value.trim();
+      const j5 = document.getElementById('jawaban-5').value.trim();
+      const j6 = document.getElementById('jawaban-6').value.trim();
+      const j7 = document.getElementById('jawaban-7').value.trim();
+      const j8 = document.getElementById('jawaban-8').value.trim();
+      const j9 = document.getElementById('jawaban-9').value.trim();
+      
+      if (!j4 || !j5 || !j6 || !j7 || !j8 || !j9) {
+        showToast('Mohon jawab semua pertanyaan!', 'error');
+        return;
+      }
+      
+      // Show loading
+      const btn = document.getElementById('btn-submit-soal');
+      const spinner = document.getElementById('submit-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      
+      const bu = document.getElementById('batas-utara').value.trim();
+      const bt = document.getElementById('batas-timur').value.trim();
+      const bs = document.getElementById('batas-selatan').value.trim();
+      const bb = document.getElementById('batas-barat').value.trim();
+      
+      const payload = {
+        action: 'submit',
+        type: 'jawaban_siswa',
+        nama: document.getElementById('input-nama').value.trim(),
+        no_absen: document.getElementById('input-absen').value.trim(),
+        kelas: document.getElementById('input-kelas').value,
+        jawaban_1: document.getElementById('jawaban-1').value.trim(),
+        jawaban_2: `Utara: ${bu}; Timur: ${bt}; Selatan: ${bs}; Barat: ${bb}`,
+        jawaban_3: document.getElementById('jawaban-3').value.trim(),
+        jawaban_4: j4,
+        jawaban_5: j5,
+        jawaban_6: j6,
+        jawaban_7: j7,
+        jawaban_8: j8,
+        jawaban_9: j9,
+      };
+      
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors', 
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8', 
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        
+        // Since we use no-cors, we assume success if no network error
+        // Re-fetch data to be sure (optional, usually for admin view)
+        
+        showToast('Jawaban berhasil dikirim! 🎉', 'success');
+        resetSoalForm();
+        showPage('beranda');
+
+      } catch (error) {
+        console.error(error);
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        showToast('Gagal mengirim jawaban. Coba lagi.', 'error');
+      }
+    }
+
+    // Guru Login
+    async function loginGuru() {
+      const password = document.getElementById('password-guru').value;
+      const errorEl = document.getElementById('password-error');
+      
+      if (password === 'Ipas2026') {
+        isGuruLoggedIn = true;
+        errorEl.classList.add('hidden');
+        document.getElementById('hasil-login').classList.add('hidden');
+        document.getElementById('hasil-content').classList.remove('hidden');
+        document.getElementById('password-guru').value = '';
+        
+        // Refresh data saat login guru
+        await loadDataFromSheet();
+        
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutGuru() {
+      isGuruLoggedIn = false;
+      document.getElementById('hasil-login').classList.remove('hidden');
+      document.getElementById('hasil-content').classList.add('hidden');
+    }
+
+    // Render Hasil Table
+    function renderHasilTable() {
+      const tbody = document.getElementById('hasil-tbody');
+      const emptyEl = document.getElementById('hasil-empty');
+      
+      const filterKelas = document.getElementById('filter-kelas-hasil').value;
+      const filterStatus = document.getElementById('filter-status-hasil').value;
+      
+      let siswaData = allData.filter(d => d.type === 'jawaban_siswa');
+      
+      if (filterKelas) {
+        siswaData = siswaData.filter(d => d.kelas === filterKelas);
+      }
+      
+      if (filterStatus === 'belum') {
+        siswaData = siswaData.filter(d => !d.sudah_dinilai);
+      } else if (filterStatus === 'sudah') {
+        siswaData = siswaData.filter(d => d.sudah_dinilai);
+      }
+      
+      if (siswaData.length === 0) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      
+      emptyEl.classList.add('hidden');
+      tbody.innerHTML = siswaData.map((siswa, index) => {
+        const tanggal = siswa.tanggal_submit ? new Date(siswa.tanggal_submit).toLocaleDateString('id-ID') : '-';
+        const statusBadge = siswa.sudah_dinilai 
+          ? '<span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Sudah Dinilai</span>'
+          : '<span class="px-2 py-1 text-xs rounded-full bg-amber-100 text-amber-700">Belum Dinilai</span>';
+        
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm">${index + 1}</td>
+            <td class="px-4 py-3 text-sm font-medium">${siswa.nama || '-'}</td>
+            <td class="px-4 py-3 text-sm">${siswa.kelas || '-'}</td>
+            <td class="px-4 py-3 text-sm">${siswa.no_absen || '-'}</td>
+            <td class="px-4 py-3 text-sm">${tanggal}</td>
+            <td class="px-4 py-3 text-sm">${statusBadge}</td>
+            <td class="px-4 py-3 text-sm">
+              <button onclick="openPenilaian('${siswa.__backendId}')" class="text-blue-600 hover:text-blue-800 font-medium">
+                ${siswa.sudah_dinilai ? '✏️ Edit' : '📝 Nilai'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterHasil() {
+      renderHasilTable();
+    }
+
+    // Penilaian Modal
+    function openPenilaian(backendId) {
+      const siswa = allData.find(d => d.__backendId === backendId);
+      if (!siswa) return;
+      
+      selectedSiswaForPenilaian = siswa;
+      
+      document.getElementById('penilaian-title').textContent = `Penilaian: ${siswa.nama} (${siswa.kelas})`;
+      
+      const content = document.getElementById('penilaian-content');
+      content.innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- Jawaban Siswa -->
+          <div class="space-y-4">
+            <h4 class="font-semibold text-gray-800 mb-4">📋 Jawaban Siswa</h4>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">1. Kecamatan Tempat Tinggal</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_1 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">2. Batas Wilayah</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_2 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">3. Mata Pencaharian</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_3 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">4. Analisis Atap & Suhu</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_4 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">5. Ilmu Tanah & Pertanian</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_5 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">6. Energi & Gerak</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_6 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">7. Sifat Zat (Korosi)</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_7 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">8. Perubahan Sosial (JLS)</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_8 || '-'}</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-4">
+              <p class="text-xs text-gray-500 mb-1">9. Ekosistem</p>
+              <p class="text-sm text-gray-800">${siswa.jawaban_9 || '-'}</p>
+            </div>
+          </div>
+          
+          <!-- Form Penilaian -->
+          <div class="bg-blue-50 rounded-xl p-6 h-fit sticky top-0">
+            <h4 class="font-semibold text-blue-800 mb-4">✍️ Form Penilaian</h4>
+            
+            <div class="space-y-4">
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Nilai (0-100) *</label>
+                <input type="number" id="input-nilai" min="0" max="100" value="${siswa.nilai || ''}" 
+                  class="input-field w-full px-4 py-3 rounded-xl outline-none" placeholder="Masukkan nilai">
+              </div>
+              
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Catatan Guru</label>
+                <textarea id="input-catatan" class="input-field textarea-field w-full px-4 py-3 rounded-xl outline-none" 
+                  placeholder="Catatan untuk siswa...">${siswa.catatan_guru || ''}</textarea>
+              </div>
+              
+              <button onclick="simpanPenilaian()" id="btn-simpan-nilai" 
+                class="btn-primary text-white w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                <span>💾 Simpan Penilaian</span>
+                <span id="nilai-spinner" class="loading-spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('penilaian-modal').classList.remove('hidden');
+    }
+
+    function closePenilaianModal() {
+      document.getElementById('penilaian-modal').classList.add('hidden');
+      selectedSiswaForPenilaian = null;
+    }
+
+    async function simpanPenilaian() {
+      if (!selectedSiswaForPenilaian) return;
+      
+      const nilai = document.getElementById('input-nilai').value;
+      const catatan = document.getElementById('input-catatan').value.trim();
+      
+      if (!nilai || nilai < 0 || nilai > 100) {
+        showToast('Masukkan nilai yang valid (0-100)', 'error');
+        return;
+      }
+      
+      // Show loading
+      const btn = document.getElementById('btn-simpan-nilai');
+      const spinner = document.getElementById('nilai-spinner');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      
+      const payload = {
+        action: 'update',
+        id: selectedSiswaForPenilaian.__backendId, // Menggunakan ID dari GAS
+        nilai: nilai,
+        catatan_guru: catatan,
+      };
+      
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors', 
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8', 
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        
+        showToast('Penilaian berhasil disimpan! ✅', 'success');
+        closePenilaianModal();
+        
+        // Refresh data lokal agar tabel terupdate
+        await loadDataFromSheet();
+        
+      } catch (error) {
+        console.error(error);
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        showToast('Gagal menyimpan penilaian. Coba lagi.', 'error');
+      }
+    }
+
+    // Render Nilai Table
+    function renderNilaiTable() {
+      const tbody = document.getElementById('nilai-tbody');
+      const emptyEl = document.getElementById('nilai-empty');
+      
+      const filterKelas = document.getElementById('filter-kelas-nilai').value;
+      
+      let nilaiData = allData.filter(d => d.type === 'jawaban_siswa' && d.sudah_dinilai);
+      
+      if (filterKelas) {
+        nilaiData = nilaiData.filter(d => d.kelas === filterKelas);
+      }
+      
+      // Sort by kelas then by absen
+      nilaiData.sort((a, b) => {
+        if (a.kelas !== b.kelas) return a.kelas.localeCompare(b.kelas);
+        return parseInt(a.no_absen) - parseInt(b.no_absen);
+      });
+      
+      if (nilaiData.length === 0) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      
+      emptyEl.classList.add('hidden');
+      tbody.innerHTML = nilaiData.map((siswa, index) => {
+        const nilaiNum = parseInt(siswa.nilai);
+        let nilaiColor = 'text-gray-800';
+        if (nilaiNum >= 80) nilaiColor = 'text-green-600 font-bold';
+        else if (nilaiNum >= 60) nilaiColor = 'text-blue-600';
+        else nilaiColor = 'text-red-600';
+        
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm">${index + 1}</td>
+            <td class="px-4 py-3 text-sm font-medium">${siswa.nama || '-'}</td>
+            <td class="px-4 py-3 text-sm">${siswa.kelas || '-'}</td>
+            <td class="px-4 py-3 text-sm">${siswa.no_absen || '-'}</td>
+            <td class="px-4 py-3 text-sm ${nilaiColor}">${siswa.nilai || '-'}</td>
+            <td class="px-4 py-3 text-sm text-gray-600">${siswa.catatan_guru || '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterNilai() {
+      renderNilaiTable();
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'bg-green-600',
+        error: 'bg-red-600',
+        info: 'bg-blue-600'
+      };
+      
+      toast.className = `toast ${colors[type]} text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-2`;
+      toast.innerHTML = `
+        <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+  </script>
+ </body>
+</html>
